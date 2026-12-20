@@ -1,0 +1,5 @@
+@media (max-width: 768px) {
+  .hero { min-height: 50vh; }
+  .hero h1 { font-size: 2rem; }
+  .card img { height: 160px; }
+}

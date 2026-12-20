@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<section class="hero text-white text-center d-flex align-items-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Jelajahi Solo, Sendirian Pun Seru</h1>
+    <p class="lead">Temukan destinasi, baca tips perjalanan, dan simpan tempat favoritmu.</p>
+    <a href="/destinations/" class="btn btn-light btn-lg mt-2">Lihat Destinasi</a>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm"><div class="card-body">
+        <h5 class="card-title">Destinasi</h5>
+        <p class="card-text">Daftar tempat wisata lengkap dengan kategori dan ulasan.</p>
+        <a href="/destinations/" class="btn btn-outline-dark">Jelajahi</a>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm"><div class="card-body">
+        <h5 class="card-title">Artikel</h5>
+        <p class="card-text">Tips dan cerita perjalanan seputar wisata Solo.</p>
+        <a href="/articles/" class="btn btn-outline-dark">Baca</a>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm"><div class="card-body">
+        <h5 class="card-title">Galeri</h5>
+        <p class="card-text">Kumpulan foto wisata dari berbagai sudut kota.</p>
+        <a href="/gallery/" class="btn btn-outline-dark">Lihat Foto</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
