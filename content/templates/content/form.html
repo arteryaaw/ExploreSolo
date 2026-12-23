@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width: 700px">
+  <h1 class="mb-4">{{ heading }}</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-dark">Simpan</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Hapus{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1>Hapus "{{ object }}"?</h1>
+  <p>Data yang dihapus tidak bisa dikembalikan.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Hapus</button>
+  </form>
+</div>
+{% endblock %}
