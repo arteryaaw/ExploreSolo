@@ -1,0 +1,225 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.destination-form-page {
+    background: #E9E3D8;
+    min-height: 100vh;
+    padding: 55px 20px 75px;
+    color: #182B27;
+}
+
+.form-wrapper {
+    max-width: 760px;
+    margin: auto;
+}
+
+.form-back {
+    display: inline-block;
+    color: #263D36;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.form-back:hover {
+    color: #D97757;
+}
+
+.form-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(24, 43, 39, 0.09);
+}
+
+.form-header {
+    background: #182B27;
+    padding: 32px 38px;
+    color: #E9E3D8;
+}
+
+.form-header span {
+    color: #D6AD62;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.form-header h1 {
+    color: white;
+    font-size: 32px;
+    margin: 12px 0 8px;
+}
+
+.form-header p {
+    color: #C5CEC8;
+    margin: 0;
+    font-size: 14px;
+}
+
+.form-body {
+    padding: 35px 38px 40px;
+}
+
+.form-body p {
+    margin: 0 0 22px;
+}
+
+.form-body label {
+    display: block;
+    color: #263D36;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.form-body input:not([type="checkbox"]):not([type="radio"]),
+.form-body select,
+.form-body textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #D9DED8;
+    border-radius: 9px;
+    padding: 13px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #263D36;
+    background: #FCFBF8;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-body input:focus,
+.form-body select:focus,
+.form-body textarea:focus {
+    border-color: #D6AD62;
+    box-shadow: 0 0 0 3px rgba(214, 173, 98, 0.15);
+}
+
+.form-body textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-body input[type="file"] {
+    padding: 10px;
+}
+
+.form-body .helptext {
+    display: block;
+    color: #89918B;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.form-body ul.errorlist {
+    color: #C94D3D;
+    font-size: 13px;
+    padding-left: 18px;
+    margin: 7px 0;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #E9E3D8;
+}
+
+.form-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 25px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-save {
+    background: #D97757;
+    color: white;
+}
+
+.btn-cancel {
+    background: #E9E3D8;
+    color: #263D36;
+}
+
+@media (max-width: 600px) {
+    .destination-form-page {
+        padding: 30px 14px 50px;
+    }
+
+    .form-header {
+        padding: 27px 23px;
+    }
+
+    .form-header h1 {
+        font-size: 26px;
+    }
+
+    .form-body {
+        padding: 27px 23px;
+    }
+}
+</style>
+
+<main class="destination-form-page">
+    <div class="form-wrapper">
+
+        <a href="{% if destination %}{% url 'destinations:destination_detail' destination.pk %}{% else %}{% url 'destinations:destination_list' %}{% endif %}" class="form-back">
+            ← Kembali
+        </a>
+
+        <section class="form-card">
+
+            <div class="form-header">
+                <span>ExploreSolo • Destination</span>
+                <h1>{{ page_title }}</h1>
+                <p>Lengkapi informasi destinasi wisata Solo dan sekitarnya.</p>
+            </div>
+
+            <div class="form-body">
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="form-actions">
+                        <button type="submit" class="form-btn btn-save">
+                            Simpan Destinasi
+                        </button>
+
+                        <a
+                            href="{% if destination %}{% url 'destinations:destination_detail' destination.pk %}{% else %}{% url 'destinations:destination_list' %}{% endif %}"
+                            class="form-btn btn-cancel"
+                        >
+                            Batal
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+{% endblock %}
