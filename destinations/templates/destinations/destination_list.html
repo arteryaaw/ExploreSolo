@@ -1,0 +1,455 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.destination-page {
+    background: #E9E3D8;
+    min-height: 100vh;
+    padding: 40px 5% 70px;
+    color: #182B27;
+    box-sizing: border-box;
+}
+
+.destination-page * {
+    box-sizing: border-box;
+}
+
+/* HERO */
+.destination-hero {
+    background: linear-gradient(125deg, #182B27, #345348);
+    border-radius: 26px;
+    padding: 65px 55px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 35px;
+    color: #F8F3E9;
+}
+
+.destination-hero::after {
+    content: "✈";
+    position: absolute;
+    right: 8%;
+    top: 5px;
+    font-size: 150px;
+    opacity: 0.12;
+    transform: rotate(-15deg);
+}
+
+.destination-hero .tag {
+    display: inline-block;
+    background: #D6AD62;
+    color: #182B27;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.destination-hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin: 0 0 18px;
+    max-width: 650px;
+    color: #F8F3E9;
+}
+
+.destination-hero p {
+    font-size: 16px;
+    max-width: 520px;
+    line-height: 1.8;
+    margin: 0;
+    color: #D7DFD7;
+}
+
+/* SEARCH */
+.destination-toolbar {
+    background: #182B27;
+    padding: 18px;
+    border-radius: 18px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 38px;
+    box-shadow: 0 8px 25px rgba(24, 43, 39, 0.13);
+}
+
+.destination-toolbar input,
+.destination-toolbar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 14px 16px;
+    border: 1px solid #53685D;
+    border-radius: 11px;
+    background: #263D36;
+    color: #F8F3E9;
+    font-size: 14px;
+    outline: none;
+}
+
+.destination-toolbar input::placeholder {
+    color: #B8C3BA;
+}
+
+.destination-toolbar input:focus,
+.destination-toolbar select:focus {
+    border-color: #D6AD62;
+}
+
+.destination-toolbar select option {
+    background: #263D36;
+    color: white;
+}
+
+.destination-toolbar button {
+    background: #D97757;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.destination-toolbar button:hover {
+    background: #BD6044;
+    transform: translateY(-2px);
+}
+
+/* SECTION TITLE */
+.destination-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.destination-section-title h2 {
+    font-size: 29px;
+    font-weight: 900;
+    margin: 0;
+    color: #182B27;
+}
+
+.destination-section-title span {
+    background: #D6AD62;
+    color: #182B27;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* DESTINATION CARDS */
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.destination-card {
+    background: #182B27;
+    color: #F8F3E9;
+    border: 1px solid #344E41;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(24, 43, 39, 0.12);
+    transition: 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 30px rgba(24, 43, 39, 0.2);
+}
+
+.destination-image {
+    height: 220px;
+    background: #344E41;
+    position: relative;
+    overflow: hidden;
+}
+
+.destination-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s ease;
+}
+
+.destination-card:hover .destination-image img {
+    transform: scale(1.06);
+}
+
+.destination-image-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: linear-gradient(135deg, #263D36, #53685D);
+}
+
+.destination-card-content {
+    padding: 23px;
+}
+
+.destination-category {
+    display: inline-block;
+    background: #344E41;
+    color: #E9C98A;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.destination-card h3 {
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0 0 10px;
+    color: #F8F3E9;
+}
+
+.destination-location {
+    color: #C5CFC6;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.destination-description {
+    color: #B8C3BA;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.destination-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #40564C;
+    padding-top: 17px;
+}
+
+.destination-price {
+    font-size: 14px;
+    font-weight: 900;
+    color: #E9B17C;
+}
+
+.destination-detail-link {
+    background: #D97757;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.destination-detail-link:hover {
+    background: #BD6044;
+    color: white;
+}
+
+/* EMPTY STATE */
+.destination-empty {
+    background: #182B27;
+    color: #F8F3E9;
+    border: 1px solid #344E41;
+    border-radius: 22px;
+    padding: 60px 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.destination-empty .empty-icon {
+    font-size: 58px;
+    margin-bottom: 15px;
+}
+
+.destination-empty h3 {
+    font-size: 25px;
+    margin: 0 0 10px;
+    color: #F8F3E9;
+}
+
+.destination-empty p {
+    color: #C5CFC6;
+    line-height: 1.6;
+}
+
+.destination-add {
+    display: inline-block;
+    background: #D97757;
+    color: white;
+    text-decoration: none;
+    padding: 13px 21px;
+    border-radius: 11px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.destination-add:hover {
+    background: #BD6044;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .destination-page {
+        padding: 22px 4% 45px;
+    }
+
+    .destination-hero {
+        padding: 42px 25px;
+    }
+
+    .destination-hero::after {
+        font-size: 85px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-image {
+        height: 230px;
+    }
+
+    .destination-section-title h2 {
+        font-size: 24px;
+    }
+}
+</style>
+
+<main class="destination-page">
+
+    <section class="destination-hero">
+        <span class="tag">✦ EXPLORE SOLO RAYA</span>
+
+        <h1>Discover Places.<br>Collect Memories.</h1>
+
+        <p>
+            Temukan tempat-tempat menarik di Solo Raya.
+            Mulai dari wisata budaya, alam, hingga hidden gems
+            yang siap menjadi pengalaman baru.
+        </p>
+    </section>
+
+    <form method="GET" class="destination-toolbar">
+        <input
+            type="text"
+            name="q"
+            placeholder="Cari destinasi favoritmu..."
+            value="{{ query }}"
+        >
+
+        <select name="category">
+            <option value="">Semua Kategori</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Cari Destinasi →</button>
+    </form>
+
+    <div class="destination-section-title">
+        <h2>Explore Destinations ✦</h2>
+        <span>{{ destinations|length }} Destinasi</span>
+    </div>
+
+    <section class="destination-grid">
+
+        {% for destination in destinations %}
+            <article class="destination-card">
+
+                <div class="destination-image">
+                    {% if destination.image %}
+                        <img src="{{ destination.image.url }}" alt="{{ destination.name }}">
+                    {% else %}
+                        <div class="destination-image-placeholder">🏞️</div>
+                    {% endif %}
+                </div>
+
+                <div class="destination-card-content">
+
+                    {% if destination.category %}
+                        <span class="destination-category">
+                            {{ destination.category.name }}
+                        </span>
+                    {% endif %}
+
+                    <h3>{{ destination.name }}</h3>
+
+                    <div class="destination-location">
+                        📍 {{ destination.location }}
+                    </div>
+
+                    <p class="destination-description">
+                        {{ destination.description|truncatewords:16 }}
+                    </p>
+
+                    <div class="destination-card-bottom">
+                        <span class="destination-price">
+                            {% if destination.ticket_price == 0 %}
+                                Gratis
+                            {% else %}
+                                Rp{{ destination.ticket_price|floatformat:0 }}
+                            {% endif %}
+                        </span>
+
+                        <a href="{% url 'destinations:destination_detail' destination.pk %}"
+                           class="destination-detail-link">
+                            Lihat Detail →
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+
+        {% empty %}
+            <div class="destination-empty">
+                <div class="empty-icon">🧭</div>
+
+                <h3>Destinasinya belum tersedia!</h3>
+
+                <p>
+                    Belum ada tempat wisata yang ditambahkan.
+                    Yuk, mulai jelajahi Solo Raya!
+                </p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'destinations:destination_create' %}"
+                       class="destination-add">
+                        + Tambah Destinasi
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+    </section>
+
+</main>
+{% endblock %}

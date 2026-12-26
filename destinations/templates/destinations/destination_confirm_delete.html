@@ -1,0 +1,157 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.delete-page {
+    min-height: 75vh;
+    background: #E9E3D8;
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #182B27;
+}
+
+.delete-card {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(24, 43, 39, 0.09);
+}
+
+.delete-icon {
+    width: 75px;
+    height: 75px;
+    background: #FBE9E3;
+    color: #D97757;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    margin: 0 auto 22px;
+}
+
+.delete-card h1 {
+    color: #182B27;
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+.delete-description {
+    color: #68736C;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.delete-name {
+    display: block;
+    color: #263D36;
+    font-size: 18px;
+    font-weight: 700;
+    background: #F3F0E9;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.delete-warning {
+    color: #C36B50;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.delete-btn {
+    display: inline-block;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-confirm-delete {
+    background: #D97757;
+    color: white;
+}
+
+.btn-cancel-delete {
+    background: #E9E3D8;
+    color: #263D36;
+}
+
+@media (max-width: 500px) {
+    .delete-card {
+        padding: 35px 22px;
+    }
+
+    .delete-card h1 {
+        font-size: 23px;
+    }
+}
+</style>
+
+<main class="delete-page">
+
+    <section class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <h1>Hapus Destinasi?</h1>
+
+        <p class="delete-description">
+            Apakah kamu yakin ingin menghapus destinasi berikut?
+        </p>
+
+        <div class="delete-name">
+            {{ destination.name }}
+        </div>
+
+        <p class="delete-warning">
+            Perhatian: Data yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <button type="submit" class="delete-btn btn-confirm-delete">
+                    Ya, Hapus Destinasi
+                </button>
+
+                <a
+                    href="{% url 'destinations:destination_detail' destination.pk %}"
+                    class="delete-btn btn-cancel-delete"
+                >
+                    Batal
+                </a>
+
+            </div>
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}

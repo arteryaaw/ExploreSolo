@@ -1,0 +1,312 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.destination-detail {
+    background: #E9E3D8;
+    color: #182B27;
+    min-height: 100vh;
+    padding: 35px 20px 70px;
+}
+
+.detail-wrapper {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.detail-back {
+    display: inline-block;
+    color: #263D36;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: 0.2s;
+}
+
+.detail-back:hover {
+    color: #D97757;
+    transform: translateX(-4px);
+}
+
+.detail-hero {
+    background: #182B27;
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 35px rgba(24, 43, 39, 0.13);
+}
+
+.detail-image {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-no-image {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #E9E3D8;
+    font-size: 18px;
+    background: linear-gradient(135deg, #263D36, #182B27);
+}
+
+.detail-heading {
+    padding: 30px 35px 35px;
+    color: #E9E3D8;
+}
+
+.detail-category {
+    display: inline-block;
+    background: #D6AD62;
+    color: #182B27;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.detail-heading h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    line-height: 1.2;
+    margin: 0 0 12px;
+    color: #FFFFFF;
+}
+
+.detail-location {
+    color: #D5D9D3;
+    font-size: 15px;
+    margin: 0;
+}
+
+.detail-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.detail-description,
+.detail-info {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(24, 43, 39, 0.06);
+}
+
+.detail-description h2,
+.detail-info h2 {
+    color: #182B27;
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+.detail-description p {
+    color: #59645E;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.info-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #E9E3D8;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-label {
+    display: block;
+    color: #8A928C;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.info-value {
+    color: #263D36;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.detail-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.detail-btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-edit {
+    background: #D6AD62;
+    color: #182B27;
+}
+
+.btn-delete {
+    background: #D97757;
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .destination-detail {
+        padding: 25px 14px 50px;
+    }
+
+    .detail-image {
+        height: 260px;
+    }
+
+    .detail-heading {
+        padding: 24px 22px;
+    }
+
+    .detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-description,
+    .detail-info {
+        padding: 23px;
+    }
+}
+</style>
+
+<main class="destination-detail">
+    <div class="detail-wrapper">
+
+        <a href="{% url 'destinations:destination_list' %}" class="detail-back">
+            ← Kembali ke daftar destinasi
+        </a>
+
+        <section class="detail-hero">
+
+            {% if destination.image %}
+                <img
+                    src="{{ destination.image.url }}"
+                    alt="{{ destination.name }}"
+                    class="detail-image"
+                >
+            {% else %}
+                <div class="detail-no-image">
+                    Foto destinasi belum tersedia
+                </div>
+            {% endif %}
+
+            <div class="detail-heading">
+
+                <span class="detail-category">
+                    {% if destination.category %}
+                        {{ destination.category.name }}
+                    {% else %}
+                        Destinasi Wisata
+                    {% endif %}
+                </span>
+
+                <h1>{{ destination.name }}</h1>
+
+                <p class="detail-location">
+                    📍 {{ destination.location }}
+                </p>
+
+            </div>
+        </section>
+
+        <section class="detail-content">
+
+            <div class="detail-description">
+                <h2>Tentang Destinasi</h2>
+
+                <p>{{ destination.description|linebreaks }}</p>
+            </div>
+
+            <aside class="detail-info">
+                <h2>Informasi Wisata</h2>
+
+                <div class="info-item">
+                    <span class="info-label">Lokasi</span>
+                    <div class="info-value">
+                        {{ destination.location }}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Kategori</span>
+                    <div class="info-value">
+                        {% if destination.category %}
+                            {{ destination.category.name }}
+                        {% else %}
+                            Belum dikategorikan
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Harga Tiket</span>
+                    <div class="info-value">
+                        Rp{{ destination.ticket_price|floatformat:0 }}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Jam Operasional</span>
+                    <div class="info-value">
+                        {{ destination.opening_hours|default:"Belum tersedia" }}
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+        {% if user.is_authenticated %}
+            {% if user.is_superuser or destination.created_by_id == user.id %}
+
+                <div class="detail-actions">
+                    <a
+                        href="{% url 'destinations:destination_update' destination.pk %}"
+                        class="detail-btn btn-edit"
+                    >
+                        ✎ Edit Destinasi
+                    </a>
+
+                    <a
+                        href="{% url 'destinations:destination_delete' destination.pk %}"
+                        class="detail-btn btn-delete"
+                    >
+                        Hapus Destinasi
+                    </a>
+                </div>
+
+            {% endif %}
+        {% endif %}
+
+    </div>
+</main>
+
+{% endblock %}
