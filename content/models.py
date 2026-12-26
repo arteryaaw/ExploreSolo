@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 from django.urls import reverse
 
 
@@ -45,3 +47,11 @@ class GalleryPhoto(models.Model):
 
     def __str__(self):
         return self.title
+
+
+@receiver(post_delete, sender=Article)
+@receiver(post_delete, sender=GalleryPhoto)
+def hapus_file_gambar(sender, instance, **kwargs):
+    """Hapus file gambar dari media/ saat datanya dihapus."""
+    if instance.image:
+        instance.image.delete(save=False)
