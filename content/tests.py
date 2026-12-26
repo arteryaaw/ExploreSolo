@@ -52,3 +52,10 @@ class ContentTests(TestCase):
         self.client.post(reverse('content:photo_upload'), {'title': 'Foto', 'image': foto})
         self.assertEqual(GalleryPhoto.objects.count(), 1)
         self.assertEqual(self.client.get(reverse('content:gallery')).status_code, 200)
+
+    def test_file_ikut_terhapus(self):
+        photo = GalleryPhoto.objects.create(
+            title='Hapus', image=SimpleUploadedFile('b.jpg', b'isi'))
+        storage, nama = photo.image.storage, photo.image.name
+        photo.delete()
+        self.assertFalse(storage.exists(nama))
