@@ -49,7 +49,7 @@ class ContentTests(TestCase):
         buffer = BytesIO()
         Image.new('RGB', (10, 10)).save(buffer, 'PNG')
         foto = SimpleUploadedFile('a.png', buffer.getvalue(), content_type='image/png')
-        self.client.post(reverse('content:photo_upload'), {'title': 'Foto', 'image': foto})
+        self.client.post(reverse('content:photo_upload'), {'title': 'Foto', 'images': foto})
         self.assertEqual(GalleryPhoto.objects.count(), 1)
         self.assertEqual(self.client.get(reverse('content:gallery')).status_code, 200)
 
@@ -59,3 +59,20 @@ class ContentTests(TestCase):
         storage, nama = photo.image.storage, photo.image.name
         photo.delete()
         self.assertFalse(storage.exists(nama))
+
+    def test_galeri_dikelompokkan_per_tempat(self):
+        for judul in ['Depan', 'Pendopo']:
+            GalleryPhoto.objects.create(title=judul, place='Keraton', image='gallery/x.jpg')
+        response = self.client.get(reverse('content:gallery'))
+        self.assertContains(response, '>Keraton</h2>', count=1)
+
+    def test_unggah_beberapa_foto(self):
+        self.client.force_login(self.staff)
+        files = []
+        for nama in ['a.png', 'b.png']:
+            buffer = BytesIO()
+            Image.new('RGB', (10, 10)).save(buffer, 'PNG')
+            files.append(SimpleUploadedFile(nama, buffer.getvalue(), content_type='image/png'))
+        self.client.post(reverse('content:photo_upload'),
+                         {'place': 'Keraton', 'title': 'Keraton', 'images': files})
+        self.assertEqual(GalleryPhoto.objects.filter(place='Keraton').count(), 2)

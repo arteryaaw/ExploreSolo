@@ -35,6 +35,8 @@ class Article(models.Model):
 
 class GalleryPhoto(models.Model):
     title = models.CharField('judul', max_length=150)
+    place = models.CharField('tempat', max_length=100, blank=True,
+                             help_text='Contoh: Keraton Surakarta. Nama yang sama dikelompokkan.')
     image = models.ImageField('foto', upload_to='gallery/',
                               validators=[validate_ukuran_gambar])
     caption = models.CharField('keterangan', max_length=255, blank=True)

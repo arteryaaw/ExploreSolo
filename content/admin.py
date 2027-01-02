@@ -11,5 +11,5 @@ class ArticleAdmin(admin.ModelAdmin):
 
 @admin.register(GalleryPhoto)
 class GalleryPhotoAdmin(admin.ModelAdmin):
-    list_display = ['title', 'uploaded_at']
+    list_display = ['title', 'place', 'uploaded_at']
     search_fields = ['title', 'caption']

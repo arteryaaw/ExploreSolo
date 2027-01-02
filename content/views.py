@@ -54,16 +54,20 @@ def article_delete(request, pk):
 
 
 def gallery(request):
-    page = Paginator(GalleryPhoto.objects.all(), 12).get_page(request.GET.get('page'))
-    return render(request, 'content/gallery.html', {'page': page})
+    photos = GalleryPhoto.objects.order_by('place', '-uploaded_at')
+    return render(request, 'content/gallery.html', {'photos': photos})
 
 
 @staff_required
 def photo_upload(request):
     form = GalleryPhotoForm(request.POST or None, request.FILES or None)
     if form.is_valid():
-        form.save()
-        messages.success(request, 'Foto diunggah.')
+        data = form.cleaned_data
+        for image in data['images']:
+            GalleryPhoto.objects.create(
+                place=data['place'], title=data['title'],
+                image=image)
+        messages.success(request, f"{len(data['images'])} foto diunggah.")
         return redirect('content:gallery')
     return render(request, 'content/form.html', {'form': form, 'heading': 'Unggah foto'})
 

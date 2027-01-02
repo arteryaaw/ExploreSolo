@@ -6,19 +6,22 @@
     <h1>Galeri foto wisata</h1>
     {% if user.is_staff %}<a class="btn btn-dark" href="{% url 'content:photo_upload' %}">Unggah foto</a>{% endif %}
   </div>
+  {% regroup photos by place as groups %}
+  {% for group in groups %}
+  <h2 class="h4 mt-4">{{ group.grouper|default:"Lainnya" }}</h2>
   <div class="row g-3">
-    {% for photo in page %}
+    {% for photo in group.list %}
     <div class="col-6 col-md-4 col-lg-3">
       <figure class="mb-0">
         <a href="{{ photo.image.url }}" target="_blank"><img src="{{ photo.image.url }}" class="w-100 rounded object-fit-cover" style="aspect-ratio: 1" alt="{{ photo.title }}"></a>
-        <figcaption class="mt-1"><strong>{{ photo.title }}</strong><br><span class="small">{{ photo.caption }}</span></figcaption>
+        <figcaption class="mt-1"><strong>{{ photo.title }}</strong></figcaption>
       </figure>
       {% if user.is_staff %}<a class="small text-danger" href="{% url 'content:photo_delete' photo.pk %}">Hapus</a>{% endif %}
     </div>
-    {% empty %}
-    <p>Belum ada foto.</p>
     {% endfor %}
   </div>
-  {% include 'content/pagination.html' %}
+  {% empty %}
+  <p>Belum ada foto.</p>
+  {% endfor %}
 </div>
 {% endblock %}
